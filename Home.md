@@ -49,7 +49,7 @@ nn.initialize()
 nn.SGD(examples, batch_size, nb_epochs, lr_start, lr_end)
 ```
 
-   The examples should have this architecture: [*time* [*inputs* `numpy matrix: shape = (feats, examples)` ] ]
+   The examples should have this architecture: [*time* [*inputs* `numpy matrix: shape = (examples, feats)` ] ]
 
 8. Save the network
 ```python
