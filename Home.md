@@ -2,4 +2,4 @@ The White Box Neural Networks toolkit, WBNN hereinafter, is the result of two []
 
 WBNN allows to create a wide range of neural layers and structures. It serves to create NN with potentially multiple inputs and multiple outputs, Recurrent Neural Networks, and it also includes predefined convolutional layers, LSTM cells, Max Pooling layers, etc. The most common optimization technique, the Stochastic Gradient Descent, is also programmed, but it is very simple to plug-in other optimization procedures.
 
-The rest of the Wiki is divided in two parts. In the first one we will show how to use the predefined modules in a very simple way. Then, in the second one we will focus on the explanations of how the precoded algorithms work and on how to extend them to create new kind of NN.
+The rest of the Wiki is divided in two parts. In the first one we will show how to use the predefined modules in a very simple way. Then, in the second one we will focus on the explanations of how the precoded algorithms work and on how to extend them to create new kinds of NN.
