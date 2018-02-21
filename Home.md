@@ -1,57 +1,6 @@
-# White Box Neural Network
-This Neural Network Tool consist on 2 files:
-* **dnn.py**: Which contains the needed functions to work with neural networks.
-* **layers.py**: Which contains each layer implementation.
+# Introduction
+The White Box Neural Networks toolkit, WBNN hereinafter, is the result of two [] Master's Thesis' and some posterior work. It was motivated by our lack of understanding of how Neural Networks (NN) work, and by our inability to learn this using other Deep Learning toolkits. Thus, WBNN is not designed as an alternative to the most popular Deep Learning frameworks, but as tool that lets users gain a deeper insight in the procedures and algorithms related to neural nets. To this end, everything has been programed in Python and using only very common libraries such as Numpy, which makes the code reading much easier and intuitive.
 
-This tool is very easy to use:
+WBNN allows to create a wide range of neural layers and structures. It serves to create NN with potentially multiple inputs and multiple outputs, Recurrent Neural Networks, and it also includes predefined convolutional layers, LSTM cells, Max Pooling layers, etc. The most common optimization technique, the Stochastic Gradient Descent, is also programmed, but it is very simple to plug-in other optimization procedures.
 
-1. Import dnn module. It has to be at the same place with layer module, which is imported inside.
-
-```python
-import dnn
-```
-
-2. Create each layer. There are 3 types of layers on this tool:
-   1. **Input**: The layer used to define where the inputs come.
-   2. **Fully_Connected**: Normal layer.
-   3. **LSTM**: LSTM layer implementation.
-```python
-inp_layer = dnn.layer.Input(dimension, "layer name")
-fc_layer = dnn.Layer.Fully_Connected(output_dim, "sigmoid", "fc name")
-lstm_layer = dnn.Layer.LSTM(num_cel, "lstm name")
-```
-
-3. Create conections between layers. Conections can be made with `addNext` and `addNextRecurrent` functions.
-```python
-inp_layer.addNext(fc_layer)
-inp_layer.addNext(lstm_layer)
-fc_layer.addNextRecurrent(fc_layer)
-fc_layer.addNect(out_layer) # out_layer should be instanciated before
-```
-
-4. Instanciate a dnn module.
-```python
-nn = dnn.DNN("First Neural Network")
-```
-
-5. Add inputs layers to the network.
-```python
-nn.add_inputs(inp_layer)
-```
-
-6. Initialize the network.
-```python
-nn.initialize()
-```
-
-7. Pass the examples to train to the `SGD` function:
-```python
-nn.SGD(examples, batch_size, nb_epochs, lr_start, lr_end)
-```
-
-   The examples should have this architecture: [*time* [*inputs* `numpy matrix: shape = (examples, feats)` ] ]
-
-8. Save the network
-```python
-nn.save("my_first_network")
-```
+The rest of the Wiki is divided in two parts. In the first one we will show how to use the predefined modules in a very simple way. Then, in the second one we will focus on the explanations of how the precoded algorithms work and on how to extend them to create new kind of NN.
