@@ -20,7 +20,7 @@ First of all, WBNN needs to be imported in the Python script:
 import wbnn
 ```
 
-Then, if we want to train a new NN, we need to define its architecture: the layers and the connections between them. For example, if we were about to train a Standard Feedforward NN with 2 hiddden layers:
+Then, if we want to train a new NN, we need to define its architecture: the layers and the connections between them. For example, if we were about to train **a Standard Feedforward NN with 2 hiddden layers**:
 
 ```python
 # Define layers
@@ -55,6 +55,8 @@ ac2.addNext(fc3)
 x3.addNext(fc3)
 fc3.addNext(ac3)
 
+ac3.addNextRecurrent(fc3)
+
 ac3.addNext(loss1)
 
 ac3.addNext(logits)
@@ -72,15 +74,33 @@ my_nn.initialize()
 Before training, we must have the training dataset prepared and formated with the structure WBNN understands. To this end, we will need two Python standard lists, one for the inputs and another for the desired outputs. The structure of both lists will be as follows:
 
 ```python
-x_t1 = np.random.rand(nb_instances, features) # dsv
-train_x = [[x_t1],[np.random.rand(nb_instances, features)]]
+# Features for different inputs and its time steps.
+x1_t1 = np.random.rand(nb_instances, nb_feats_x1)
+x1_t2 = np.random.rand(nb_instances, nb_feats_x1)
+
+x2_t1 = np.random.rand(nb_instances, nb_feats_x2)
+x2_t2 = np.random.rand(nb_instances, nb_feats_x2)
+
+x3_t1 = np.random.rand(nb_instances, nb_feats_x3)
+x3_t2 = np.random.rand(nb_instances, nb_feats_x3)
+
+train_x = [[x1_t1, x2_t1, x3_t1],[x1_t2, x2_t2, x3_t2]]
+
+# Expected outputs for different outputs on its time steps.
+y1_t1 = np.random.rand(nb_instances, nb_labels_y1)
+y1_t2 = np.random.rand(nb_instances, nb_labels_y1)
+
+y2_t1 = np.random.rand(nb_instances, nb_labels_y2)
+y2_t2 = np.random.rand(nb_instances, nb_labels_y2)
+
+train_y = [[y1_t1, y2_t2],[y1_t2, y2_t2]]
 ```
 
+We can then fit the NN model with any optimizer defined in `wbnn.optimizers`. For example, we could choose Stochastic Gradient Descent (SGD). To
 
-
-
-We can then train the NN with any optimizer defined in `wbnn.optimizers`. For example, we could choose Stochastic Gradient Descent (SGD). To
-
-
+```python
+sgd = wbnn.optimizers.SGD()
+sgd.fit((train_x, train_y))
+```
 
 
