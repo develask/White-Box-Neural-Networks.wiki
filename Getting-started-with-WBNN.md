@@ -24,23 +24,62 @@ Then, if we want to train a new NN, we need to define its architecture: the laye
 
 ```python
 # Define layers
-x = wbnn.layers.Input(input_size, "name for the input layer")
+x1 = wbnn.layers.Input(input1_size, "x1 name")
+x2 = wbnn.layers.Input(input2_size, "x2 name")
+x3 = wbnn.layers.Input(input3_size, "x3 name")
 
-fc1 = wbnn.layers.Fully_Connected(hidden_size_1, "another name")
-ac1 = wbnn.layers.Activation("sigmoid", "sigmoidal activation applied")
+fc1 = wbnn.layers.Fully_Connected(hidden_size_1, "fc1 name")
+ac1 = wbnn.layers.Activation("relu", "ac1 name")
 
-fc2 = wbnn.layers.Fully_Connected(hidden_size_2, "Ina")
-ac2 = wbnn.layers.Activation("relu", "a ReLU here")
+fc2 = wbnn.layers.Fully_Connected(hidden_size_2, "fc2 name")
+ac2 = wbnn.layers.Activation("tanh", "ac2 name")
 
-logits = wbnn.layers.Fully_Connected(output_dim, "logits layer")
-sm = wbnn.layers.Activation("softmax", "this is the last  layer")
+fc3 = wbnn.layers.Fully_Connected(hidden_size_3, "fc3 name")
+ac3 = wbnn.layers.Activation("sigmoid", "ac3 name")
 
-loss = wbnn.layers.Loss("ce1", "cross entropy loss")
+logits = wbnn.layers.Fully_Connected(output_dim, "logits name")
+sm = wbnn.layers.Activation("softmax", "sm name")
+
+loss1 = wbnn.layers.Loss("ce1", "loss 1")
+loss2 = wbnn.layers.Loss("ce1", "loss 2")
 
 # Define connections between the layers
-x.addNext()
-x.addNext()
+x1.addNext(fc1)
+fc1.addNext(ac1)
+
+ac1.addNext(fc2)
+x2.addNext(fc2)
+fc2.addNext(ac2)
+
+ac2.addNext(fc3)
+x3.addNext(fc3)
+fc3.addNext(ac3)
+
+ac3.addNext(lass1)
+
+ac3.addNext(logits)
+logits.addNext(sm)
+sm.addNext(loss2)
 ```
+Once the structure of net is defined, it is necessary to initialize it, i.e., to initialize all the weights matrices. This is done easily:
+
+```python
+my_nn = wbnn.NN("my neural network")
+my_nn.add_inputs(x1, x2, x3)
+my_nn.initialize()
+```
+
+Before training, we must have the training dataset prepared and formated with the structure WBNN understands. To this end, we will need two Python standard lists, one for the inputs and another for the desired outputs. The structure of both lists will be as follows:
+
+```python
+x_t1 = np.random.rand(nb_instances, features) # dsv
+train_x = [[x_t1],[np.random.rand(nb_instances, features)]]
+```
+
+
+
+
+We can then train the NN with any optimizer defined in `wbnn.optimizers`. For example, we could choose Stochastic Gradient Descent (SGD). To
 
 
 
