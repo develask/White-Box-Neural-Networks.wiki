@@ -88,7 +88,10 @@ x2_t2 = np.random.rand(nb_instances, nb_feats_x2)
 x3_t1 = np.random.rand(nb_instances, nb_feats_x3)
 x3_t2 = np.random.rand(nb_instances, nb_feats_x3)
 
-train_x = [[x1_t1, x2_t1, x3_t1],[x1_t2, x2_t2, x3_t2]]
+train_x = [
+    [x1_t1, x2_t1, x3_t1], # inputs for time step 1
+    [x1_t2, x2_t2, x3_t2]  # inputs for time step 2
+]
 
 # Expected outputs for different outputs on its time steps.
 y1_t1 = np.random.rand(nb_instances, nb_labels_y1)
@@ -97,7 +100,10 @@ y1_t2 = np.random.rand(nb_instances, nb_labels_y1)
 y2_t1 = np.random.rand(nb_instances, nb_labels_y2)
 y2_t2 = np.random.rand(nb_instances, nb_labels_y2)
 
-train_y = [[y1_t1, y2_t2],[y1_t2, y2_t2]]
+train_y = [
+     [y1_t1, y2_t2], # outputs for time step 1
+     [y1_t2, y2_t2]  # outputs for time step 1
+]
 ```
 
 We can then fit the NN model with any optimizer defined in `wbnn.optimizers`. For example, we could choose Stochastic Gradient Descent (SGD).
