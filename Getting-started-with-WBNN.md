@@ -55,7 +55,7 @@ ac2.addNext(fc3)
 x3.addNext(fc3)
 fc3.addNext(ac3)
 
-ac3.addNext(lass1)
+ac3.addNext(loss1)
 
 ac3.addNext(logits)
 logits.addNext(sm)
