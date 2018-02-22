@@ -20,6 +20,8 @@ First of all, WBNN needs to be imported in the Python script:
 import wbnn
 ```
 
+### Define a network structure
+
 Then, if we want to train a new NN, we need to define its architecture: the layers and the connections between them. For example, if we were about to train **a Standard Feedforward NN with 2 hiddden layers**:
 
 ```python
@@ -71,6 +73,8 @@ my_nn.add_inputs(x1, x2, x3)
 my_nn.initialize()
 ```
 
+### Train or fit the model
+
 Before training, we must have the training dataset prepared and formated with the structure WBNN understands. To this end, we will need two Python standard lists, one for the inputs and another for the desired outputs. The structure of both lists will be as follows:
 
 ```python
@@ -104,4 +108,35 @@ sgd = wbnn.optimizers.SGD(my_nn, batch_size=128, nb_epochs=15,
 sgd.fit((train_x, train_y))
 ```
 
+### Test the model
+
+Once the model is trained, we can check how good is the trained model in two different ways. The first one, is calculating the loss across testing dataset, and the second method is calculating the output of the input an  then applying some other function to predicted output with labels.
+
+```python
+x_test = ... # Features for test dataset, equal to train dataset.
+y_test = ... # True labels for test dataset, equal to train dataset.
+```
+```python
+loss_test = my_nn.get_loss_of_data((x_test, y_test))
+print("Loss on test dataset:", loss_test)
+```
+```python
+pred_labels = my_nn.prop(x_test)
+measure = own_function(pred_labels, y_test)
+print("Own measure on test dataset:", measure)
+```
+
+### Saving and loading the model
+
+The fitted model can easily saved with the `save()` function which needs a name to save it.
+
+```python
+my_nn.save("my_first_model")
+```
+
+And to load the saved model is very easy aswell.
+
+```python
+my_nn = wbnn.NN.load("my_first_model")
+```
 
