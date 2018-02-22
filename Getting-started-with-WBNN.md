@@ -99,7 +99,8 @@ train_y = [[y1_t1, y2_t2],[y1_t2, y2_t2]]
 We can then fit the NN model with any optimizer defined in `wbnn.optimizers`. For example, we could choose Stochastic Gradient Descent (SGD).
 
 ```python
-sgd = wbnn.optimizers.SGD(my_nn, batch_size=128, nb_epochs=15, lr_start=0.5, lr_end=0.5)
+sgd = wbnn.optimizers.SGD(my_nn, batch_size=128, nb_epochs=15,
+        lr_start=0.5, lr_end=0.5)
 sgd.fit((train_x, train_y))
 ```
 
