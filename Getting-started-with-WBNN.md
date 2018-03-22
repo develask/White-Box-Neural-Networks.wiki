@@ -2,7 +2,7 @@
 
 ## Downloading and installing WBNN
 
-To download this tookit first clone the GitHub project. This can be done via the online interface or running the command below in the folder you want to keep the code:
+<p align="justify">To download this tookit first clone the GitHub project. This can be done via the online interface or running the command below in the folder you want to keep the code:</p>
 
 ```bash
 cd /path/to/folder/of/WBNN
@@ -24,7 +24,7 @@ import wbnn
 
 ### Define a network structure
 
-Then, if we want to train a new NN, we need to define its architecture: the layers and the connections between them. For example, if we were about to train **a Standard Feedforward NN with 2 hiddden layers**:
+<p align="justify">Then, if we want to train a new NN, we need to define its architecture: the layers and the connections between them. For example, if we were about to train <b>a Standard Feedforward NN with 2 hiddden layers</b>:</p>
 
 ```python
 # Define layers
@@ -67,7 +67,7 @@ ac3.addNext(logits)
 logits.addNext(sm)
 sm.addNext(loss2)
 ```
-Once the structure of net is defined, it is necessary to initialize it, i.e., to initialize all the weights matrices. This is done easily:
+<p align="justify">Once the structure of net is defined, it is necessary to initialize it, i.e., to initialize all the weights matrices. This is done easily:</p>
 
 ```python
 my_nn = wbnn.NN("my neural network")
@@ -77,7 +77,7 @@ my_nn.initialize()
 
 ### Train or fit the model
 
-Before training, we must have the training dataset prepared and formated with the structure WBNN understands. To this end, we will need two Python standard lists, one for the inputs and another for the desired outputs. The structure of both lists will be as follows:
+<p align="justify">Before training, we must have the training dataset prepared and formated with the structure WBNN understands. To this end, we will need two Python standard lists, one for the inputs and another for the desired outputs. The structure of both lists will be as follows:</p>
 
 ```python
 # Features for different inputs and its time steps.
@@ -108,7 +108,7 @@ train_y = [
 ]
 ```
 
-We can then fit the NN model with any optimizer defined in `wbnn.optimizers`. For example, we could choose Stochastic Gradient Descent (SGD).
+<p align="justify">We can then fit the NN model with any optimizer defined in `wbnn.optimizers`. For example, we could choose Stochastic Gradient Descent (SGD).</p>
 
 ```python
 sgd = wbnn.optimizers.SGD(my_nn, batch_size=128, nb_epochs=15,
@@ -118,7 +118,7 @@ sgd.fit((train_x, train_y))
 
 ### Test the model
 
-Once the model is trained, we can check how good is the trained model in two different ways. The first one, is calculating the loss across testing dataset, and the second method is calculating the output of the input an  then applying some other function to predicted output with labels.
+<p align="justify">Once the model is trained, we can check how good is the trained model in two different ways. The first one, is calculating the loss across testing dataset, and the second method is calculating the output of the input an  then applying some other function to predicted output with labels.</p>
 
 ```python
 x_test = ... # Features for test dataset, equal to train dataset.
