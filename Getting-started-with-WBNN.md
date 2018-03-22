@@ -1,3 +1,5 @@
+<img align="right" src="https://raw.githubusercontent.com/wiki/develask/White-Box-Neural-Networks/wbnn_logo.png" width="200" />
+
 ## Downloading and installing WBNN
 
 To download this tookit first clone the GitHub project. This can be done via the online interface or running the command below in the folder you want to keep the code:
