@@ -1,5 +1,7 @@
 <img align="right" src="https://raw.githubusercontent.com/wiki/develask/White-Box-Neural-Networks/wbnn_logo.png" width="200" />
 
+<p>&nbsp;</p>
+
 The hierarchy of the modules in WBNN is very simple. There are three main modules:
 
 * **Layers**
