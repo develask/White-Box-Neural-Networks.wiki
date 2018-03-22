@@ -4,14 +4,14 @@ The hierarchy of the modules in WBNN is very simple. There are three main module
 
 * **Layers**
 
-  In WBNN, Neural Networks are composed of layers. The transformation that each layer computes is defined here, and also its parameters.
+  <p align="justify">In WBNN, Neural Networks are composed of layers. The transformation that each layer computes is defined here, and also its parameters.</p>
 
 * **NN class**
 
-  The NN class is responsible for generating the internal structure of the Neural Network. This structure is defined by the set of layers that compose the Neural Network, and by their connections.
+  <p align="justify">The NN class is responsible for generating the internal structure of the Neural Network. This structure is defined by the set of layers that compose the Neural Network, and by their connections.</p>
 
 * **Optimizers**
 
-  Given some training data, the parameters of the layers can be learned according to the optimization techniques implemented in this module.
+  <p align="justify">Given some training data, the parameters of the layers can be learned according to the optimization techniques implemented in this module.</p>
 
-Additionally, there is a less important module which controls the **initialization of the parameters** of each layer in the net.
+<p align="justify">Additionally, there is a less important module which controls the **initialization of the parameters** of each layer in the net.</p>
