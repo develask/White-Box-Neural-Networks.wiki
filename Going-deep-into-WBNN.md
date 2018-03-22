@@ -14,4 +14,4 @@ The hierarchy of the modules in WBNN is very simple. There are three main module
 
   <p align="justify">Given some training data, the parameters of the layers can be learned according to the optimization techniques implemented in this module.</p>
 
-<p align="justify">Additionally, there is a less important module which controls the **initialization of the parameters** of each layer in the net.</p>
+<p align="justify">Additionally, there is a less important module which controls the <b>initialization of the parameters</b> of each layer in the net.</p>
