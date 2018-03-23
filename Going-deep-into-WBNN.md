@@ -8,7 +8,7 @@ The hierarchy of the modules in WBNN is very simple. There are three main module
 
   <p align="justify">In WBNN, Neural Networks are composed of layers. The transformation that each layer computes is defined here, and also its parameters.</p>
 
-* **NN class**
+* [**NN class**](https://github.com/develask/White-Box-Neural-Networks/wiki/NN-class)
 
   <p align="justify">The NN class is responsible for generating the internal structure of the Neural Network. This structure is defined by the set of layers that compose the Neural Network, and by their connections.</p>
 
