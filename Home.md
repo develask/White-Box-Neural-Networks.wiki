@@ -1,6 +1,10 @@
-<img align="right" src="https://raw.githubusercontent.com/wiki/develask/White-Box-Neural-Networks/wbnn_logo.png" width="200" />
+<div align="center">
+  <img src="https://raw.githubusercontent.com/wiki/develask/White-Box-Neural-Networks/wbnn_logo.png"><br><br>
+</div>
 
-<p>&nbsp;</p>
+-----------------
+
+# White Box Neural Networks
 
 <p align="justify">&nbsp;&nbsp;&nbsp;The White Box Neural Networks toolkit, WBNN hereinafter, is the result of two Master's Thesis' and some posterior work. It was motivated by our lack of understanding of how Neural Networks (NN) work, and by our inability to learn this using other Deep Learning toolkits. Thus, WBNN is not designed as an alternative to the most popular Deep Learning frameworks, but as a tool that lets users gain a deeper insight into the procedures and algorithms related to neural nets. To this end, everything has been programmed in Python and using only very common libraries such as Numpy, which makes the code reading much easier and intuitive.</p>
 
