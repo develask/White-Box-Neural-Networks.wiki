@@ -14,10 +14,9 @@
   * `prop_order`: Through this attribute, the layers propagation other is defined in order to ease other functions the interaction between layer.
 
 * **Methods**
-
-  * `calculate_layer_order`:
-  * `initialize`:
-  * `add_inputs`:
+  * `add_inputs`: Once each layer has their relationships between their previus and following layers, this methos is used to tell the net which are the input layers of the net and set it on `inputs` attribute. This method allow as input a Layer object or an iterable of Layers.
+  * `calculate_layer_order`: Using `inputs` attribute, this method is able to calculate the propagation order and set it to `prop_order` attribute.
+  * `initialize`: After add all inputs, this method is the 
   * `get_Output`:
   * `prop`:
   * `backprop`:
