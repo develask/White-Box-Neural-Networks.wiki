@@ -16,8 +16,8 @@
 * **Methods**
   * `add_inputs`: Once each layer has their relationships between their previus and following layers, this methos is used to tell the net which are the input layers of the net and set it on `inputs` attribute. This method allow as input a Layer object or an iterable of Layers.
   * `calculate_layer_order`: Using `inputs` attribute, this method is able to calculate the propagation order and set it to `prop_order` attribute.
-  * `initialize`: After add all inputs, this method is the 
-  * `get_Output`:
+  * `initialize`: After adding all inputs, this method is called with intention to calculate the propagation order (using `calculate_layer_order()`), initialize each layer and put in `output_layers` the layers without next layers.
+  * `get_Output`: Afeter propragating some inputs
   * `prop`:
   * `backprop`:
   * `reset_gradients`:
