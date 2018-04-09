@@ -4,7 +4,7 @@
 
 ## Downloading and installing WBNN
 
-<p align="justify">To download this tookit first clone the GitHub project. This can be done via the online interface or running the command below in the folder you want to keep the code:</p>
+<p align="justify">To download this toolkit first clone the GitHub project. This can be done via the online interface or running the command below in the folder you want to keep the code:</p>
 
 ```bash
 cd /path/to/folder/of/WBNN
@@ -26,7 +26,7 @@ import wbnn
 
 ### Define a network structure
 
-<p align="justify">Then, if we want to train a new NN, we need to define its architecture: the layers and the connections between them. For example, if we were about to train <b>the Multilayer Feedforward NN with with multiple inputs</b> shown below:</p>
+<p align="justify">Then, if we want to train a new NN, we need to define its architecture: the layers and the connections between them. For example, if we were about to train <b>the Multilayer Recurrent NN with multiple inputs</b> shown below:</p>
 
 <div align="center">
   <img src="https://raw.githubusercontent.com/wiki/develask/White-Box-Neural-Networks/Getting_started.png"/>
@@ -85,7 +85,7 @@ my_nn.initialize()
 
 ### Train or fit the model
 
-<p align="justify">Before training, we must have the training dataset prepared and formated with the structure WBNN understands. To this end, we will need two Python standard lists, one for the inputs and another for the desired outputs. The structure of both lists will be as follows:</p>
+<p align="justify">Before training, we must have the training dataset prepared and formatted with the structure WBNN understands. To this end, we will need two Python standard lists, one for the inputs and another for the desired outputs. The structure of both lists will be as follows:</p>
 
 ```python
 # Features for different inputs and its time steps.
