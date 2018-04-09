@@ -20,8 +20,8 @@
     * <p align="justify"> <code>calculate_layer_order</code>: This method calculates a correct propagation order of the layers and sets the <code>prop_order</code> attribute accordingly.
     * <p align="justify"> <code>initialize</code>: This is the last method that needs to be explicitly called by the user, just after calling <code>add_inputs</code>. <code>initialize</code> will call <code>calculate_layer_order</code> to set the <code>prop_order</code> attribute, it will also set <code>output_layers</code>, and initialize each layer in the network.</p><br/>
   2. **Propagation**
-  * <p align="justify"> `prop`: Given an input, this method propagates it across all the layers and returns the outputs of all the output layers and at all the time steps, if the net were recurrent.</p>
-  * <p align="justify"> `get_Output`: Returns the outputs of all the output layers and at all the time steps, but does no computation. Thus it requires a previous call to `prop`.</p><br/>
+  * <p align="justify"> <code>prop</code>: Given an input, this method propagates it across all the layers and returns the outputs of all the output layers and at all the time steps, if the net were recurrent.</p>
+  * <p align="justify"> <code>get_Output</code>: Returns the outputs of all the output layers and at all the time steps, but does no computation. Thus it requires a previous call to `prop`.</p><br/>
   3. **Gradient computing and training**
   * <p align="justify"> <code>backprop</code>: Given a batch of inputs and desired outputs, this method computes the partial derivatives of the loss with respect to the parameters of the layers of the NN. The gradients are kept not in the NN class but in each layer.</p>
   * <p align="justify"> <code>reset_gradients</code>: Resets the gradients of all the layers of the network.</p>
