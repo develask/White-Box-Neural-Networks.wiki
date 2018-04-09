@@ -16,9 +16,9 @@
 
 * **Methods**
    1. **Initialization**
-    * `add_inputs`: This method is explicitly called by the user after she/he has defined the layers of the network and the hierarchy. The purpose of the method is to set which of the layers act like input layers.
-    * `calculate_layer_order`: This method calculates a correct propagation order of the layers and sets the `prop_order` attribute accordingly.
-    * `initialize`: This is the last method that needs to be explicitly called by the user, just after calling `add_inputs`. `initialize` will call `calculate_layer_order` to set the `prop_order` attribute, it will also set `output_layers`, and initialize each layer in the network.<br/><br/>
+    * <p align="justify"> <code> add_inputs</code>: This method is explicitly called by the user after she/he has defined the layers of the network and the hierarchy. The purpose of the method is to set which of the layers act like input layers.</p>
+    * <p align="justify"> <code>calculate_layer_order</code>: This method calculates a correct propagation order of the layers and sets the <code>prop_order</code> attribute accordingly.
+    * <code>initialize</code>: This is the last method that needs to be explicitly called by the user, just after calling <code>add_inputs</code>. <code>initialize</code> will call <code>calculate_layer_order</code> to set the <code>prop_order</code> attribute, it will also set <code>output_layers</code>, and initialize each layer in the network.</p><br/>
   2. **Propagation**
   * `prop`: Given an input, this method propagates it across all the layers and returns the outputs of all the output layers and at all the time steps, if the net were recurrent.
   * `get_Output`: Returns the outputs of all the output layers and at all the time steps, but does no computation. Thus it requires a previous call to `prop`.<br/><br/>
