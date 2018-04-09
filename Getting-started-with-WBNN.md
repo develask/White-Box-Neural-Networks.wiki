@@ -26,7 +26,13 @@ import wbnn
 
 ### Define a network structure
 
-<p align="justify">Then, if we want to train a new NN, we need to define its architecture: the layers and the connections between them. For example, if we were about to train <b>a Standard Feedforward NN with 2 hiddden layers</b>:</p>
+<p align="justify">Then, if we want to train a new NN, we need to define its architecture: the layers and the connections between them. For example, if we were about to train <b>the Multilayer Feedforward NN with with multiple inputs</b> shown below:</p>
+
+<div align="center">
+  <img src="https://raw.githubusercontent.com/wiki/develask/White-Box-Neural-Networks/Getting_started.png"/>
+  <br/>
+  <br/>
+</div>
 
 ```python
 # Define layers
