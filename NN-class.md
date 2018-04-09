@@ -2,32 +2,37 @@
 
 <p>&nbsp;</p>
 
-<p align="justify">The aim of this class is to bring the functions and methods to build a Neural Network. The network is made of different layers, and during the initialization process, a propagation order will be defined.</p>
+<p align="justify">The aim of this class is to bring the functions and methods to build a Neural Network. The network is composed of different layers, and the hierarchy (structure) is set by hand when defining the network.</p>
 
-<p align="justify">In order to provide all the functionalities, involving the method to propagate and backpropagate the network, next attributes and methods have been developed:</p>
+<p align="justify">The NN class has four attributes that define the structure of the neural network.</p>
 
 * **Attributes**
+  * `name`: The name of the net.
+  * `inputs`: The input layers.
+  * `output_layers`: The output layers.
+  * `prop_order`: A list of all the layers in the network, in the order to correctly propagate the inputs.
 
-  * `name`: An attribute to name the net.
-  * `inputs`: This attribute contains the input layers.
-  * `output_layers`: This attribute contains the output layers.
-  * `prop_order`: Through this attribute, the layers propagation other is defined in order to ease other functions the interaction between layer.
+<p align="justify">On the other hand, the NN class includes 15 methods to i) initialize the network, ii) propagate the inputs, iii) compute the gradients and train the network, and iv) save and load the model. </p>
 
 * **Methods**
-  * `add_inputs`: Once each layer has their relationships between their previus and following layers, this methos is used to tell the net which are the input layers of the net and set it on `inputs` attribute. This method allow as input a Layer object or an iterable of Layers.
-  * `calculate_layer_order`: Using `inputs` attribute, this method is able to calculate the propagation order and set it to `prop_order` attribute.
-  * `initialize`: After adding all inputs, this method is called with intention to calculate the propagation order (using `calculate_layer_order()`), initialize each layer and put in `output_layers` the layers without next layers.
-  * `prop`: Given an input, it propagates around all layers and returns all outputs.
-  * `get_Output`: A function that returns all outputs after propagating some inputs.
-  * `backprop`:
-  * `reset_gradients`:
-  * `apply_to_gradients`:
-  * `get_gradients`:
-  * `set_gradients`:
-  * `compute_minibatch_grad`:
-  * `update_model`:
-  * `get_loss_of_data`:
-  * `save`:
-  * `load`:
+   1. **Initialization**
+    * `add_inputs`: This method is explicitly called by the user after she/he has defined the layers of the network and the hierarchy. The purpose of the method is to set which of the layers act like input layers.
+    * `calculate_layer_order`: This method calculates a correct propagation order of the layers and sets the `prop_order` attribute accordingly.
+    * `initialize`: This is the last method that needs to be explicitly called by the user, just after calling `add_inputs`. `initialize` will call `calculate_layer_order` to set the `prop_order` attribute, it will also set `output_layers`, and initialize each layer in the network.<br/><br/>
+  2. **Propagation**
+  * `prop`: Given an input, this method propagates it across all the layers and returns the outputs of all the output layers and at all the time steps, if the net were recurrent.
+  * `get_Output`: Returns the outputs of all the output layers and at all the time steps, but does no computation. Thus it requires a previous call to `prop`.<br/><br/>
+  3. **Gradient computing and training**
+  * `backprop`: Given a batch of inputs and desired outputs, this method computes the partial derivatives of the loss with respect to the parameters of the layers of the NN. The gradients are kept not in the NN class but in each layer.
+  * `reset_gradients`: Resets the gradients of all the layers of the network.
+  * `apply_to_gradients`: An auxiliary method that allows applying a function to all the gradients.
+  * `get_gradients`: Returns the gradients once these have been computed.
+  * `set_gradients`: Sets the gradients.
+  * `compute_minibatch_grad`: Given a minibatch of training examples, this method computes the gradients, scales them by the batch size and returns the scaled gradients and the loss of the batch. The latter is not normalized by the batch size.
+  * `update_model`: Updates the parameters of all the layer according to the current gradients. Note that generally these will not be the real gradients. Externally the optimizers will change them during the optimization process (e.g. an SGD optimizer will scale the gradients by a learning rate).
+  * `get_loss_of_data`: Propagates a batch of inputs an returns the average loss. This function is not used anywhere else, it is written mainly for testing purposes or to compute the eval loss during the training process.<br/><br/>
+  4. **Saving and loading**
+  * `save`: Saves the NN instance in the specified directory. 
+  * `load`: Loads a NN instance from the specified directory.
 
 
