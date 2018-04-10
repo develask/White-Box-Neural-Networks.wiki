@@ -34,7 +34,7 @@ As it happens with the NN class, in Layer there are methods related to i) the in
     * <p align="justify"> <code>reset_grads</code>: Resets to zero the gradient in respecto to the parameters of the layer. This function is called at the beginning of each minibatch in the training procedure.</p>
     * <p align="justify"> <code>reset</code>: Resets to zero the gradient in respecto to the parameters of the layer and also the output of the layer.</p>
     * <p align="justify"> <code>apply_to_gradients</code>: Applies a function to the gradient in respect to the parameters of the layer.</p>
-    * <p align="justify"> <code>update</code>: Updates the parameters of the layer according to the current gradients.</p></b>
+    * <p align="justify"> <code>update</code>: Updates the parameters of the layer according to the current gradients.</p></br>
 
    4. **Save and load**
   * <p align="justify"> <code>save</code>: Saves the layer instance in the specified directory.</p>
