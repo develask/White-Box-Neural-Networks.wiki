@@ -16,6 +16,7 @@
 Then only two methods are specified: `train_step` and `fit`.
 
 * **Methods**
-    * <p align="justify"> <code>train_step</code>: Sets the selected initializer for the parameters of the layer.</p>
+    * <p align="justify"> <code>train_step</code>: This method defines how to update the parameters of the NN for one given mini-batch. Typically, there will be three important calls inside this function. First, it will compute the gradients of the parameters of the network with <code>NN.compute_minibatch_grad</code>. Then, based on those gradients, the next update will be computed calling <code>NN.apply_to_gradients</code>. Finally, the parameters will be updated with <code>NN.update_model</code>.  </p>
+    * <p align="justify"> <code>fit</code>: This method organizes the logic of the calls to <code>train_step</code>. In the SGD the training procedure is divided in epochs with different learning rates. Then, for each epoch, the training set is divided in random mini-batches of size  <code>batch_size</code> and a training step is computed with each of them. Additionally, the  <code>fit</code> method allows running an arbitrary function at the end of each epoch, which is generally used for printing the training/validation loss or other metrics. </p>
 
 
