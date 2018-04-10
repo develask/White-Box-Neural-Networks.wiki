@@ -21,12 +21,11 @@ As it happens with the NN class, in Layer there are methods related to i) the in
    1. **Initialization**
     * <p align="justify"> <code>setInitializer</code>: Sets the selected initializer for the parameters of the layer.</p>
     * <p align="justify"> <code>initialize</code>: Initializes the parameters according to the <code>initializer</code>.</p>
-    * <p align="justify"> <code>addNext</code>, <code>addNextRecurrent</code>, <code>__addPrev__</code>, <code>__addPrevRecurrent__</code>: These functions fill the <code>next</code>, <code>next_recurrent</code>, <code>prev</code>, and <code>prev_recurrent</code> during the initialization of the neural network. Note than even though the Layer object needs to know which are the (recurrent) next and previous layers, during the definition of the network only the next layers need to be specified. Then the previous layers are internally defined according to the net structure.</p></b>
-
+    * <p align="justify"> <code>addNext</code>, <code>addNextRecurrent</code>, <code>__addPrev__</code>, <code>__addPrevRecurrent__</code>: These functions fill the <code>next</code>, <code>next_recurrent</code>, <code>prev</code>, and <code>prev_recurrent</code> during the initialization of the neural network. Note than even though the Layer object needs to know which are the (recurrent) next and previous layers, during the definition of the network only the next layers need to be specified. Then the previous layers are internally defined according to the net structure.</p><br/>
    2. **Propagation**
     * <p align="justify"> <code>get_Output_dim</code>: Returns the dimension (a scalar) of the output vector of the layer.</p>
     * <p align="justify"> <code>prop</code>: Computes and returns the output of the layer. The input is taken from the previous layers in <code>prev</code> and <code>prev_recurrent</code>.</p>
-    * <p align="justify"> <code>get_Output</code>: Returns the output of the layer once it has been computed.</p>
+    * <p align="justify"> <code>get_Output</code>: Returns the output of the layer once it has been computed.</p><br/>
 
    3. **Back-Propagation**
     * <p align="justify"> <code>backprop_error</code>: Computes the gradient of the loss in respect to the output of the layer. For that it iterates over all the next (recurrent) layers and sums the error contribution of each, as it rules the chain rule. </p>
