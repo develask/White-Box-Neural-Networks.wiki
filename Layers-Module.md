@@ -11,7 +11,7 @@
   * `next_recurrent`: The list of recurrent layers that take as input the output of the layer in the next time step.
   * `prev_recurrent`: The list of layers from which the layer takes the output in the previous time step as input.
   * `a`: The list of outputs of the layer throughout all the time steps.
-  * `error`: The list of gradients of the loss in respect to the layer's output throughout all the time steps.
+  * `error`: The list of gradients of the loss with respect to the layer's output throughout all the time steps.
   * `initializer`: An object that determines how the parameters of the net are initialized.
   * _layer specific parameters_: If the function that the layer computes is parametric, then these parameters will also need to be defined here.
 
@@ -28,12 +28,12 @@ As it happens with the NN class, in Layer there are methods related to i) the in
     * <p align="justify"> <code>get_Output</code>: Returns the output of the layer once it has been computed.</p><br/>
 
    3. **Back-Propagation**
-    * <p align="justify"> <code>backprop_error</code>: Computes the gradient of the loss in respect to the output of the layer. For that it iterates over all the next (recurrent) layers and sums the error contribution of each, as it rules the chain rule. </p>
+    * <p align="justify"> <code>backprop_error</code>: Computes the gradient of the loss with respect to the output of the layer. For that it iterates over all the next (recurrent) layers and sums the error contribution of each, as it rules the chain rule. </p>
     * <p align="justify"> <code>get_error_contribution</code>: Given a previous layer, this method computes the error contribution of this layer to the previous one. </p>
-    * <p align="justify"> <code>compute_gradients</code>: Once the gradient in respect to the output of the layer is computed, the gradient in respecto to the parameters can also be calculated via this function. Since each layer depends on different parameters, this funciton is also heavily layer-dependent. </p>
-    * <p align="justify"> <code>reset_grads</code>: Resets to zero the gradient in respecto to the parameters of the layer. This function is called at the beginning of each minibatch in the training procedure.</p>
-    * <p align="justify"> <code>reset</code>: Resets to zero the gradient in respecto to the parameters of the layer and also the output of the layer.</p>
-    * <p align="justify"> <code>apply_to_gradients</code>: Applies a function to the gradient in respect to the parameters of the layer.</p>
+    * <p align="justify"> <code>compute_gradients</code>: Once the gradient with respect to the output of the layer is computed, the gradient with respect to the parameters can also be calculated via this function. Since each layer depends on different parameters, this funciton is also heavily layer-dependent. </p>
+    * <p align="justify"> <code>reset_grads</code>: Resets to zero the gradient with respect to the parameters of the layer. This function is called at the beginning of each minibatch in the training procedure.</p>
+    * <p align="justify"> <code>reset</code>: Resets to zero the gradient with respect to the parameters of the layer and also the output of the layer.</p>
+    * <p align="justify"> <code>apply_to_gradients</code>: Applies a function to the gradient with respect to the parameters of the layer.</p>
     * <p align="justify"> <code>update</code>: Updates the parameters of the layer according to the current gradients.</p><br/>
 
    4. **Save and load**
