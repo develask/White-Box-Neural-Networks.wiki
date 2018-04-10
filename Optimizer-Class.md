@@ -6,4 +6,11 @@
 
 <p align="justify">Currently only the most common Stochastic Gradient Descent optimizer with exponentially decreasing learning rate and gradient clipping is implemented, but implementing new optimizers is straightforward. In the case of this SGD, the attributes of the optimizer are these:</p>
 
+* **Attributes**
+  * `batch_size`: The mini-batch size.
+  * `nb_epochs`: The number of epochs the NN will be trained.
+  * `lr_start`: The starting learning rate.
+  * `lr_end`: The final learning rate.
+  * `clipping`: The maximum absolute value the gradients can take. If they exceed this value they will be clipped to it.
+
 
