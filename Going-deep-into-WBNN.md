@@ -16,6 +16,6 @@ The hierarchy of the modules in WBNN is very simple. There are three main module
 
   <p align="justify">Given some training data, the parameters of the layers can be learned according to the optimization techniques implemented in this module.</p>
 
-<p align="justify">Additionally, there is a less important module which controls the [**initialization of the parameters**<](https://github.com/develask/White-Box-Neural-Networks/wiki/Parameter-Initializer) of each layer in the net.</p>
+<p align="justify">Additionally, there is a less important module which controls the <a href="https://github.com/develask/White-Box-Neural-Networks/wiki/Parameter-Initializer"><b>initialization of the parameters</b></a> of each layer in the net.</p>
 
 <p align="center"><img src="https://github.com/develask/White-Box-Neural-Networks/wiki/wbnn_hierarchy.png" /></p>
