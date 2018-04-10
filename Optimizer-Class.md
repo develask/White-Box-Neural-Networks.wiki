@@ -13,4 +13,9 @@
   * `lr_end`: The final learning rate.
   * `clipping`: The maximum absolute value the gradients can take. If they exceed this value they will be clipped to it.
 
+Then only two methods are specified: `train_step` and `fit`.
+
+* **Methods**
+    * <p align="justify"> <code>train_step</code>: Sets the selected initializer for the parameters of the layer.</p>
+
 
