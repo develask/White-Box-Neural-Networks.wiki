@@ -2,7 +2,7 @@
 
 <p>&nbsp;</p>
 
-<p align="justify"> In WBNN, a (non-input) layer is a Python object that allows to compute a multivariable, differentiable, and potentially parametrical mathematical function. Every layer in WBNN needs to have a number of attributes and methods implemented. The most important attributes are these: </p>
+<p align="justify"> In WBNN, a (non-input) layer is a Python object that allows computing a multivariable, differentiable, and potentially parametrical mathematical function. Every layer in WBNN needs to have a number of attributes and methods implemented. The most important attributes are these: </p>
 
 * **Attributes**
   * `name`: The name of the layer.
@@ -28,7 +28,19 @@ As it happens with the NN class, in Layer there are methods related to i) the in
     * <p align="justify"> <code>prop</code>: Computes and returns the output of the layer. The input is taken from the previous layers in <code>prev</code> and <code>prev_recurrent</code>.</p>
     * <p align="justify"> <code>get_Output</code>: Returns the output of the layer once it has been computed.</p>
 
-   2. **Propagation**
+   3. **Back-Propagation**
+    * <p align="justify"> <code>backprop_error</code>: Computes the gradient of the loss in respect to the output of the layer. For that it iterates over all the next (recurrent) layers and sums the error contribution of each, as it rules the chain rule. </p>
+    * <p align="justify"> <code>get_error_contribution</code>: Given a previous layer, this method computes the error contribution of this layer to the previous one. </p>
+    * <p align="justify"> <code>compute_gradients</code>: Once the gradient in respect to the output of the layer is computed, the gradient in respecto to the parameters can also be calculated via this function. Since each layer depends on different parameters, this funciton is also heavily layer-dependent. </p>
+    * <p align="justify"> <code>reset_grads</code>: Resets to zero the gradient in respecto to the parameters of the layer. This function is called at the beginning of each minibatch in the training procedure.</p>
+    * <p align="justify"> <code>reset</code>: Resets to zero the gradient in respecto to the parameters of the layer and also the output of the layer.</p>
+    * <p align="justify"> <code>apply_to_gradients</code>: Applies a function to the gradient in respect to the parameters of the layer.</p>
+    * <p align="justify"> <code>update</code>: Updates the parameters of the layer according to the current gradients.</p></b>
+
+   4. **Save and load**
+  * <p align="justify"> <code>save</code>: Saves the layer instance in the specified directory.</p>
+  * <p align="justify"> <code>load</code>: Loads a layer instance from the specified directory.</p>
+
 
 
 
