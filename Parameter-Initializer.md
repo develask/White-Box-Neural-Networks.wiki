@@ -2,4 +2,6 @@
 
 <p>&nbsp;</p>
 
-<p align="justify"> In WBNN, a (non-input) layer is a Python object that allows computing a multivariable, differentiable, and potentially parametrical mathematical function. Every layer in WBNN needs to have a number of attributes and methods implemented. The most important attributes are these: </p>
+<p align="justify"> This is the least important class in WBNN, and its purpose is to provide flexibility to the way the parameters of the layers are initialized at the beginning of the training procedure.  </p>
+
+<p align="justify">To define an `Initializer`, its `get` needs to be defined. This method takes as input the shape of the tensor that we want to create and returns that tensor.   </p>
