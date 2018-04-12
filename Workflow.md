@@ -18,7 +18,28 @@
 
 
 <div align="center">
-  <img src="https://raw.githubusercontent.com/wiki/develask/White-Box-Neural-Networks/diagrama secuencia.svg?sanitize=true"/>
+  <img src="https://raw.githubusercontent.com/wiki/develask/White-Box-Neural-Networks/ds_1.svg?sanitize=true"/>
+  <br/>
+  <br/>
+</div>
+
+
+<div align="center">
+  <img src="https://raw.githubusercontent.com/wiki/develask/White-Box-Neural-Networks/ds_2.svg?sanitize=true"/>
+  <br/>
+  <br/>
+</div>
+
+
+<div align="center">
+  <img src="https://raw.githubusercontent.com/wiki/develask/White-Box-Neural-Networks/ds_3.svg?sanitize=true"/>
+  <br/>
+  <br/>
+</div>
+
+
+<div align="center">
+  <img src="https://raw.githubusercontent.com/wiki/develask/White-Box-Neural-Networks/ds_4.svg?sanitize=true"/>
   <br/>
   <br/>
 </div>
