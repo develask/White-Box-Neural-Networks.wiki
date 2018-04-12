@@ -2,6 +2,21 @@
 
 <p>&nbsp;</p>
 
+
+<p align="justify"> In this section we show how the described methods from each class work with each other when i) defining and initializing a neural network, ii) training it with some data, and iii) propagating new inputs to get the output of the net. </p>
+
+## Defining and initializing a neural network
+
+<p align="justify"> When defining a new NN, three classes are involved: the NN class, the Layer class, and the Initializer class. First, the user needs to define (instantiate) all the layers that will compose the NN sequentially <b>[añadir link a ejemplo en el futuro]</b>. Then each layer also instantiates as many Initializer objects as it needs to initialize its parameters. </p>
+
+<p align="justify"> After that the user needs to describe the structure or hierarchy between layers with the <code>addNext</code> and/or the <code>addNext</code> commands <b>[añadir link a ejemplo en el futuro]</b>. Each of the calls to this commands also tells the layers which are the previous ones.</p>
+
+<p align="justify"> Once the layers are defined and their connections declared, we can build an NN object. After instantiating it we need to tell it which are the input layers </p>
+ 
+
+
+
+
 <div align="center">
   <img src="https://raw.githubusercontent.com/wiki/develask/White-Box-Neural-Networks/diagrama secuencia.svg?sanitize=true"/>
   <br/>
