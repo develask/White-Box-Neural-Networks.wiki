@@ -11,7 +11,7 @@
 
 <p align="justify"> After that the user needs to describe the structure or hierarchy between layers with the <code>addNext</code> and/or the <code>addNext</code> commands <b>[añadir link a ejemplo en el futuro]</b>. Each of the calls to this commands also tells the layers which are the previous ones.</p>
 
-<p align="justify"> Once the layers are defined and their connections declared, we can build an NN object. After instantiating it we need to tell it which are the input layers </p>
+<p align="justify"> Once the layers are defined and their connections declared, we can build an NN object. After instantiating it we need to tell it which are the input layers to the net with the <code>add_inputs</code> command. </p>
  
 
 
