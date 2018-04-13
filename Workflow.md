@@ -14,10 +14,6 @@
 <p align="justify"> Once the layers are defined and their connections declared, we can build an NN object. After instantiating it we need to tell it which are the input layers to the net with the <code>add_inputs</code> command. </p>
 
 <p align="justify"> Finally, we can <code>initialize</code> the NN. Doing that the NN object computes which is a correct propagation order of the layers, and then the parameters of each layer are initialized. Note that this cannot be done earlier since at the time the layers are declared the shape of the parameter tensors are not always known.</p>
- 
-
-
-
 
 <div align="center">
   <img src="https://raw.githubusercontent.com/wiki/develask/White-Box-Neural-Networks/ds_1.svg?sanitize=true"/>
@@ -25,6 +21,11 @@
   <br/>
 </div>
 
+## Training a neural network
+
+<p align="justify"> If we want to modify the parameters of an NN we have already initialized to fit some training data, we first need to instantiate an Optimizer. In this instantiation we need to tell the Optimizer which NN object it will work on top of. </p>
+
+<p align="justify"> Then we "only" need to run the <code>fit</code> command to train the net, where we also specify the hyperparameters of the optimization procedure. This will start a process that can take quite a lot of time. Without a big loss of generality, I in the diagram the flow of the SGD is shown.</p>
 
 <div align="center">
   <img src="https://raw.githubusercontent.com/wiki/develask/White-Box-Neural-Networks/ds_2.svg?sanitize=true"/>
