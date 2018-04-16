@@ -5,7 +5,7 @@
 
 <p align="justify"> In this section we show how the described methods from each class work with each other when i) defining and initializing a neural network, ii) training it with some data, and iii) propagating new inputs to get the output of the net. </p>
 
-## Defining and initializing a neural network
+## Defining and initializing a Neural Network
 
 <p align="justify"> When defining a new NN, three classes are involved: the NN class, the Layer class, and the Initializer class. First, the user needs to define (instantiate) all the layers that will compose the NN sequentially <b>[añadir link a ejemplo en el futuro]</b>. Then each layer also instantiates as many Initializer objects as it needs to initialize its parameters. </p>
 
@@ -43,6 +43,18 @@
 
 ## Propagating inputs in a trained Neural Network
 
+<p align="justify"> Once we have a trained NN, there are usually two things we might want to do: compute the output of the net given some inputs and compute the loss of some input/desired output pairs. Both are very similar and can be done easily, with just a command. </p>
+
+<p align="justify"> If we only want the outputs of the net given some inputs, we can call the <code>prop</code> function of the NN, which will call the <code>prop</code> of each layer in the net after resetting them. Note that if we wanted to get not only the final output of the net but also the output of some hidden layers, we can call the <code>get_Ouput</code> method of those layers after the propagation. </p>
+
+<div align="center">
+  <img src="https://raw.githubusercontent.com/wiki/develask/White-Box-Neural-Networks/ds_4.svg?sanitize=true"/>
+  <br/>
+  <br/>
+</div>
+
+
+
 <div align="center">
   <img src="https://raw.githubusercontent.com/wiki/develask/White-Box-Neural-Networks/ds_3.svg?sanitize=true"/>
   <br/>
@@ -50,9 +62,4 @@
 </div>
 
 
-<div align="center">
-  <img src="https://raw.githubusercontent.com/wiki/develask/White-Box-Neural-Networks/ds_4.svg?sanitize=true"/>
-  <br/>
-  <br/>
-</div>
 
