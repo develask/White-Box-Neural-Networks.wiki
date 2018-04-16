@@ -33,10 +33,7 @@
 
 <p align="justify"> After another reset, the backpropagation starts with propagating all the mini-batch inputs at once, and saving the outputs of every layer in each time step (there will only be one time step in the case that the network is not recurrent). The second step of the backpropagation algorithm involves backpropagating the error (the derivative of the loss function) from the last layer to the first one and from the last time step to the first one. For that a double <i>for</i> loop is done. Additionally, we need another loop to iterate over all the next layers of a given layer and to ask them their contribution in the layer's error with <code>get_error_contribution</code>. Finally, once all the errors have been computed, each layer is asked to compute the gradients of the loss function with respect to its parameters, with the <code>compute_gradients</code> function. Before returning these gradients to the optimizer, the NN normalizes them by the mini-batch size.</p>
 
-<p align="justify"> Then the optimizer needs to compute the new parameters given the gradients. In the case of the SGD, it will only decrement them by a small amount, and that amount is the gradients divided by the learning rate (<i>lr</i> in the figure). To do that, the gradients are first scaled with <code>apply_to_gradients</code>. Finally the model is updated with <code>update_model</code>, which subtracts the (previously scaled) gradients to the parameters.</p> 
-
-
-## Propagating inputs in a trained Neural Network
+<p align="justify"> Then the optimizer needs to compute the new parameters given the gradients. In the case of the SGD, it will only decrement them by a small amount, and that amount is the gradients divided by the learning rate (<i>lr</i> in the figure). To do that, the gradients are first scaled with <code>apply_to_gradients</code>. Finally the model is updated with <code>update_model</code>, which subtracts the (previously scaled) gradients to the parameters.</p>
 
 <div align="center">
   <img src="https://raw.githubusercontent.com/wiki/develask/White-Box-Neural-Networks/ds_2.svg?sanitize=true"/>
@@ -44,6 +41,7 @@
   <br/>
 </div>
 
+## Propagating inputs in a trained Neural Network
 
 <div align="center">
   <img src="https://raw.githubusercontent.com/wiki/develask/White-Box-Neural-Networks/ds_3.svg?sanitize=true"/>
