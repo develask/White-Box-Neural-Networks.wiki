@@ -3,7 +3,7 @@
 <p>&nbsp;</p>
 
 
-<p align="justify"> In this section we show how the described methods from each class work with each other when i) defining and initializing a neural network, ii) training it with some data, and iii) propagating new inputs to get the output of the net. </p>
+<p align="justify"> In this section we show how the described methods from each class work with each other when i) defining and initializing a Neural Network, ii) training it with some data, and iii) propagating new inputs to get the output of the net. </p>
 
 ## Defining and initializing a Neural Network
 
@@ -53,6 +53,9 @@
   <br/>
 </div>
 
+<p align="justify"> If we only want the outputs of the net given some inputs, we can call the <code>prop</code> function of the NN, which will call the <code>prop</code> of each layer in the net after resetting them. Note that if we wanted to get not only the final output of the net but also the output of some hidden layers, we can call the <code>get_Ouput</code> method of those layers after the propagation. </p>
+
+<p align="justify"> If what we want is to compute the loss of a batch of input/desired output pairs, we should use the <code>get_loss_of_data</code> method of the NN. This will basically call the aforementioned <code>prop</code> method, but in this case with the desired outputs as an additional argument. This lets the function know that we have to compute also the loss function. </p>
 
 
 <div align="center">
