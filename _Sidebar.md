@@ -11,9 +11,3 @@
   <li> <a href="https://github.com/develask/White-Box-Neural-Networks/wiki/Workflow">Workflow</a></li>
   </li>
 </ol>
-
-<ol>
-<li><a href="https://github.com/develask/White-Box-Neural-Networks/wiki/Getting-started-with-WBNN">Getting started with WBNN</a></li>
-</ol>
-
-</ol>
