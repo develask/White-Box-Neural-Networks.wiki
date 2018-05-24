@@ -4,17 +4,10 @@
 
 ## Downloading and installing WBNN
 
-<p align="justify">To download this toolkit first clone the GitHub project. This can be done via the online interface or running the command below in the folder you want to keep the code:</p>
+<p align="justify">The installation of WBNN can be done via pip, inserting the following command in your terminal:</p>
 
 ```bash
-cd /path/to/folder/of/WBNN
-git clone git@github.com:develask/White-Box-Neural-Networks.git
-```
-
-Then you might want to export its path, adding this line to the `~/.bashrc` file:
-
-```bash
-EXPORT PYTHONPATH=$PYTHONPATH:"/path/to/folder/of/WBNN/wbnn"
+pip install wbnn
 ```
 
 ## Creating a simple Neural Network
