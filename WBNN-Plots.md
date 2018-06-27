@@ -12,7 +12,7 @@ Then there are 3 different types of plots, where its one has its own representat
 1. Scalar values.
 
 ```python
-for i in range(100):
-    logs.scalar('scalar_name', sin(i))
+for i in range(1000):
+    logs.scalar('scalar_name', sin(i*pi/1000))
 
 ```
