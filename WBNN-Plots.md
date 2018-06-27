@@ -19,3 +19,16 @@ for i in range(1000):
 <div align="center">
   <img src="https://raw.githubusercontent.com/wiki/develask/White-Box-Neural-Networks/wbnn_plots/sinplot.png" ><br><br>
 </div>
+
+
+2. Histograms.
+
+```python
+for i in range(100,0,-1):
+    init = wbnn.initializers.RandomNormal(mean=i/100, stddev=0.5+i**2/50)
+    logs.histogram('hist_name', init.get((100,50)))
+```
+
+<div align="center">
+  <img src="https://raw.githubusercontent.com/wiki/develask/White-Box-Neural-Networks/wbnn_plots/sinplot.png" ><br><br>
+</div>
