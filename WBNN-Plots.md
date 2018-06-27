@@ -25,7 +25,7 @@ for i in range(1000):
 
 ```python
 for i in range(100,0,-1):
-    init = wbnn.initializers.RandomNormal(mean=i/100, stddev=0.5+i**2/50)
+    init = wbnn.initializers.RandomNormal(mean=i/100, stddev=0.5+i/100)
     logs.histogram('hist_name', init.get((100,50)))
 ```
 
