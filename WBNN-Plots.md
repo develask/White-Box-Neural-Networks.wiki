@@ -24,7 +24,7 @@ for i in range(1000):
 2. Histograms.
 
 ```python
-for i in range(100,0,-1):
+for i in range(100):
     init = wbnn.initializers.RandomNormal(mean=i/100, stddev=0.5+i/100)
     logs.histogram('hist_name', init.get((100,50)))
 ```
@@ -34,6 +34,16 @@ for i in range(100,0,-1):
 </div>
 
 3. Images:
+
+```python
+arr = np.asarray(100,100)
+for i in range(100):
+    x = cos(2 * pi * x / 100) * 80
+    y = cos(2 * pi * x / 100) * 80
+    arr *= 0.9
+    arr[x-5:x+5,y-5:x-5] = 1
+    logs.image('image', arr)
+```
 
 <div align="center">
   <img src="https://media.giphy.com/media/vFKqnCdLPNOKc/giphy.gif" ><br><br>
