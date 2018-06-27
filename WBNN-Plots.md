@@ -46,5 +46,5 @@ for i in range(100):
 ```
 
 <div align="center">
-  <img src="https://media.giphy.com/media/vFKqnCdLPNOKc/giphy.gif" ><br><br>
+  <img src="https://media.giphy.com/media/QmKORlg7tTKeh5j16i/giphy.gif" ><br><br>
 </div>
