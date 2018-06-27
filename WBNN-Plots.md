@@ -32,3 +32,9 @@ for i in range(100,0,-1):
 <div align="center">
   <img src="https://raw.githubusercontent.com/wiki/develask/White-Box-Neural-Networks/wbnn_plots/hisplot.png" ><br><br>
 </div>
+
+3. Images:
+
+<div align="center">
+  <img src="https://media.giphy.com/media/vFKqnCdLPNOKc/giphy.gif" ><br><br>
+</div>
