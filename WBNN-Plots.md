@@ -30,5 +30,5 @@ for i in range(100,0,-1):
 ```
 
 <div align="center">
-  <img src="https://raw.githubusercontent.com/wiki/develask/White-Box-Neural-Networks/wbnn_plots/sinplot.png" ><br><br>
+  <img src="https://raw.githubusercontent.com/wiki/develask/White-Box-Neural-Networks/wbnn_plots/hisplot.png" ><br><br>
 </div>
