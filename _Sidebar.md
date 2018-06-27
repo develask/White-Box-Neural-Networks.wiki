@@ -8,6 +8,7 @@
       <li><a href="https://github.com/develask/White-Box-Neural-Networks/wiki/Optimizer">Optimizer</a></li>
       <li><a href="https://github.com/develask/White-Box-Neural-Networks/wiki/Parameter-Initializer">Parameter Initializer</a></li>
     </ol>
+  <li> <a href="https://github.com/develask/White-Box-Neural-Networks/wiki/WBNN-Plots">WBNN Plots</a></li>
   <li> <a href="https://github.com/develask/White-Box-Neural-Networks/wiki/Workflow">Workflow</a></li>
   </li>
 </ol>
