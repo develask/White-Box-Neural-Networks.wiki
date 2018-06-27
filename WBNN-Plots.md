@@ -13,6 +13,6 @@ Then there are 3 different types of plots, where its one has its own representat
 
 ```python
 for i in range(1000):
-    logs.scalar('scalar_name', sin(i*pi/1000))
+    logs.scalar('scalar_name', sin(i*pi/500))
 
 ```
