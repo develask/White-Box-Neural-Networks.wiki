@@ -36,12 +36,12 @@ for i in range(100):
 3. Images:
 
 ```python
-arr = np.asarray(100,100)
+arr = np.zeros((100,100))
 for i in range(100):
-    x = cos(2 * pi * x / 100) * 80
-    y = cos(2 * pi * x / 100) * 80
+    x = int(cos(2 * pi * i / 100) * 40) + 50
+    y = int(sin(2 * pi * i / 100) * 40) + 50
     arr *= 0.9
-    arr[x-5:x+5,y-5:x-5] = 1
+    arr[x-5:x+5,y-5:y+5] = 1
     logs.image('image', arr)
 ```
 
