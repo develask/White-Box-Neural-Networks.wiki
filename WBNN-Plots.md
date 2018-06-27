@@ -1,1 +1,18 @@
-When creating a new Neural Network, 
+In order to test a Neural Network, we may want to track of some of the parameters over the time or iterations. To do that, we provide `logger` module.
+
+To work with this module, first you need to import the module and tell it where to save the logs.
+
+```python
+from wbnn import logger
+logs = logger.Logger('logs_folder')
+```
+
+Then there are 3 different types of plots, where its one has its own representation:
+
+1. Scalar values.
+
+```python
+for i in range(100):
+    logs.scalar('scalar_name', sin(i))
+
+```
