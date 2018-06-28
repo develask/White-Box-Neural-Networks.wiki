@@ -33,3 +33,11 @@ layers = [
 for i in range(len(layers)-1):
         layers[i].addNext(layers[i+1])
 ```
+
+Instantiate our Neural Network, tell the net which are its inputs, and initialize the Neural Network.
+
+```python
+nn = wbnn.NN("MNIST_convol_maxpool")
+nn.add_inputs(layers[0])
+nn.initialize()
+```
