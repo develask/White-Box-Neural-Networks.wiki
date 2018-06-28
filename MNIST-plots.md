@@ -105,3 +105,18 @@ def function_for_each_minibatch(epoch, optimizer, loss_train):
                         logs.histogram(l.name+"_W_grad", np.concatenate(l.W_grad,axis=0))
                         logs.histogram(l.name+"_b_grad", l.b_grad)
 ```
+Once we train the net with our toolkit...
+```python
+sgd.fit((train_inputs, train_outputs),
+     func_ep=function_for_each_epoch,
+     func_mb=function_for_each_minibatch)
+```
+
+Now we can see what the net actually do. To open plots GUI:
+
+```bash
+wbnnplots logs/
+```
+
+And we will see a window like this. We can configure plots side with different tabs for different plots.
+
