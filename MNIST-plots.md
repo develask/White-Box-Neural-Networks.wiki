@@ -62,7 +62,7 @@ Initialize the SGD and define its hyperparameters.
 sgd = wbnn.optimizers.SGD(nn, batch_size=128, nb_epochs=50, lr_start=1, lr_end=0.5)
 ```
 
-Before training the NN, we define an (optional) function that will be called every epoch. This one will display the training and test loss in each epoch. Note that this function needs the epoch, the optimizer, and the training loss arguments. The reason of the latter is to have access to the training loss without computing it explicitely, since we have already computed and kept it at the end of each epoch. It is not exactly as computing it at the end but is orientative enough.
+Before training the NN, we define an (optional) function that will be called every epoch. This one will display the training and test loss in each epoch. Note that this function needs the epoch, the optimizer, and the training loss arguments. The reason of the latter is to have access to the training loss without computing it explicitely, since we have already computed and kept it at the end of each epoch. It is not exactly as computing it at the end but is orientative enough. We also log some values 
 
 ```python
 def function_for_each_epoch(epoch, optimizer, loss_train):
@@ -74,6 +74,10 @@ def function_for_each_epoch(epoch, optimizer, loss_train):
         logs.scalar('dev_loss', loss_dev)
         idx = int(np.random.rand() * 1000)
 
+        logs.image('conv1', layers[3].get_Output())
+        logs.image('conv2', layers[7].get_Output())
+        logs.image('softmax', layers[10].get_Output())
+
         for i in range(10):
                 logs.image('image '+str(i),
                            layers[0].get_Output()[i*1000+idx,:].reshape(28,28))
@@ -84,6 +88,18 @@ def function_for_each_epoch(epoch, optimizer, loss_train):
         for f in range(5):
                 logs.image('conv1_'+str(f)+' f', layers[1].W[f])
 
-        for f in ragne(10):
+        for f in range(10):
                 logs.image('conv2_'+str(f)+' f', layers[5].W[f])
+```
+
+```python
+def function_for_each_minibatch(epoch, optimizer, loss_train):
+        logs.scalar('lr_value', optimizer.lr)
+        logs.scalar('train_loss', loss_train)
+        for l in layers:
+                if 'conv' in l.name or 'fc' in l.name:
+                        logs.histogram(l.name+"_W", np.concatenate(l.W, axis=0))
+                        logs.histogram(l.name+"_b", l.b)
+                        logs.histogram(l.name+"_W_grad", np.concatenate(l.W_grad,axis=0))
+                        logs.histogram(l.name+"_b_grad", l.b_grad)
 ```
