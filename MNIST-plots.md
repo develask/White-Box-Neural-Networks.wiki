@@ -120,3 +120,22 @@ wbnnplots logs/
 
 And we will see a window like this. We can configure plots side with different tabs for different plots.
 
+<div align="center">
+  <img src="https://raw.githubusercontent.com/wiki/develask/White-Box-Neural-Networks/wbnn_plots/app.png" ><br><br>
+</div>
+
+<div align="center">
+  <img src="https://raw.githubusercontent.com/wiki/develask/White-Box-Neural-Networks/wbnn_plots/MNIST_scalars.png" ><br><br>
+</div>
+
+<div align="center">
+  <img src="https://raw.githubusercontent.com/wiki/develask/White-Box-Neural-Networks/wbnn_plots/MNIST_histograms.png" ><br><br>
+</div>
+
+<div align="center">
+  <img src="https://raw.githubusercontent.com/wiki/develask/White-Box-Neural-Networks/wbnn_plots/MNIST_outputs.png" ><br><br>
+</div>
+
+<div align="center">
+  <img src="https://raw.githubusercontent.com/wiki/develask/White-Box-Neural-Networks/wbnn_plots/MNIST_numbers.png" ><br><br>
+</div>
