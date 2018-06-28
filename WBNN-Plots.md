@@ -59,6 +59,13 @@ The easiest way to see the plots is via gui interface:
 wbnnplots logs_folder/
 ```
 
+<div align="center">
+   <video width="320" height="240" controls>
+  <source src="https://raw.githubusercontent.com/wiki/develask/White-Box-Neural-Networks/wbnn_plots/mikel.mp4" type="video/mp4">
+Your browser does not support the video tag.
+</video><br><br>
+</div>
+
 And the other way is saying only to plot the logs you want via shell command:
 
 ```bash
