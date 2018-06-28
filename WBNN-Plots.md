@@ -1,3 +1,5 @@
+# Create logs
+
 In order to test a Neural Network, we may want to track of some of the parameters over the time or iterations. To do that, we provide `logger` module.
 
 To work with this module, first you need to import the module and tell it where to save the logs. 
@@ -48,3 +50,12 @@ for i in range(100):
 <div align="center">
   <img src="https://raw.githubusercontent.com/wiki/develask/White-Box-Neural-Networks/wbnn_plots/image_circ.gif" ><br><br>
 </div>
+
+# See the plots created
+
+The easiest way to see the plots is via gui interface:
+
+```bash
+wbnnplots logs_folder/
+```
+
