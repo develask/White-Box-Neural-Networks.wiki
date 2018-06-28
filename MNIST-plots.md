@@ -62,7 +62,7 @@ Initialize the SGD and define its hyperparameters.
 sgd = wbnn.optimizers.SGD(nn, batch_size=128, nb_epochs=50, lr_start=1, lr_end=0.5)
 ```
 
-Before training the NN, we define an (optional) function that will be called every epoch. This one will display the training and test loss in each epoch. Note that this function needs the epoch, the optimizer, and the training loss arguments. The reason of the latter is to have access to the training loss without computing it explicitely, since we have already computed and kept it at the end of each epoch. It is not exactly as computing it at the end but is orientative enough. We also log some values 
+Before training the NN, we define an (optional) function that will be called every epoch. This one will display the training and test loss in each epoch. Note that this function needs the epoch, the optimizer, and the training loss arguments. The reason of the latter is to have access to the training loss without computing it explicitely, since we have already computed and kept it at the end of each epoch. It is not exactly as computing it at the end but is orientative enough. We also log some values, first of all development loss value and then some images of the outputs and convolutions weights.
 
 ```python
 def function_for_each_epoch(epoch, optimizer, loss_train):
@@ -91,6 +91,8 @@ def function_for_each_epoch(epoch, optimizer, loss_train):
         for f in range(10):
                 logs.image('conv2_'+str(f)+' f', layers[5].W[f])
 ```
+
+For login purposes, we define a funtion that will call each minibatch. Inside this function, we will log learning rate value, train loss value and weight, bias and their gradients for each layer.
 
 ```python
 def function_for_each_minibatch(epoch, optimizer, loss_train):
