@@ -59,3 +59,9 @@ The easiest way to see the plots is via gui interface:
 wbnnplots logs_folder/
 ```
 
+And the other way is saying only to plot the logs you want via shell command:
+
+```bash
+wbnnplotscmd logs_folder/scalar_scalar_name.dat
+```
+
