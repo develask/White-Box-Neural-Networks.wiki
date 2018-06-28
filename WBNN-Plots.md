@@ -1,6 +1,6 @@
 In order to test a Neural Network, we may want to track of some of the parameters over the time or iterations. To do that, we provide `logger` module.
 
-To work with this module, first you need to import the module and tell it where to save the logs.
+To work with this module, first you need to import the module and tell it where to save the logs. 
 
 ```python
 from wbnn import logger
@@ -46,5 +46,5 @@ for i in range(100):
 ```
 
 <div align="center">
-  <img src="https://media.giphy.com/media/QmKORlg7tTKeh5j16i/giphy.gif" ><br><br>
+  <img src="https://raw.githubusercontent.com/wiki/develask/White-Box-Neural-Networks/wbnn_plots/image_circ.gif" ><br><br>
 </div>
