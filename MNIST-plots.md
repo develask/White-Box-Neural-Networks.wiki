@@ -124,17 +124,25 @@ And we will see a window like this. We can configure plots side with different t
   <img src="https://raw.githubusercontent.com/wiki/develask/White-Box-Neural-Networks/wbnn_plots/app.png" ><br><br>
 </div>
 
+In this plot we can figure out how the model had learned over the iterations.
+
 <div align="center">
   <img src="https://raw.githubusercontent.com/wiki/develask/White-Box-Neural-Networks/wbnn_plots/MNIST_scalars.png" ><br><br>
 </div>
+
+With the histogram view, we can plot the weights and gradieds distribution over the iterations.
 
 <div align="center">
   <img src="https://raw.githubusercontent.com/wiki/develask/White-Box-Neural-Networks/wbnn_plots/MNIST_histograms.png" ><br><br>
 </div>
 
+The image view is usefull to see how the model learns patterns on the outputs. In the image bellow we can see how test partition is outputed on each layers. Instances are sorted by label, this is why we can find patterns horizontally.
+
 <div align="center">
   <img src="https://raw.githubusercontent.com/wiki/develask/White-Box-Neural-Networks/wbnn_plots/MNIST_outputs.png" ><br><br>
 </div>
+
+In the last picture we can figure out witch patterns the net extract over the first convolution with each filter.
 
 <div align="center">
   <img src="https://raw.githubusercontent.com/wiki/develask/White-Box-Neural-Networks/wbnn_plots/MNIST_numbers.png" ><br><br>
