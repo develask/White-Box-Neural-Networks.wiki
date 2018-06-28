@@ -59,7 +59,9 @@ The easiest way to see the plots is via gui interface:
 wbnnplots logs_folder/
 ```
 
-[![alt text](https://raw.githubusercontent.com/wiki/develask/White-Box-Neural-Networks/wbnn_plots/video.png)](https://raw.githubusercontent.com/wiki/develask/White-Box-Neural-Networks/wbnn_plots/mikel.mp4 "title")
+<div align="center">
+  <a herf='https://raw.githubusercontent.com/wiki/develask/White-Box-Neural-Networks/wbnn_plots/video.mp4'><img src="https://raw.githubusercontent.com/wiki/develask/White-Box-Neural-Networks/wbnn_plots/video.png" width="400px" ></a><br><br>
+</div>
 
 And the other way is saying only to plot the logs you want via shell command:
 
