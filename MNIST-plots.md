@@ -75,13 +75,15 @@ def function_for_each_epoch(epoch, optimizer, loss_train):
         idx = int(np.random.rand() * 1000)
 
         for i in range(10):
-                logs.image('image '+str(i), layers[0].get_Output()[i*1000+idx,:].reshape(28,28))
+                logs.image('image '+str(i),
+                           layers[0].get_Output()[i*1000+idx,:].reshape(28,28))
                 for f in range(5):
-                        logs.image('conv1_'+str(f)+' '+str(i), layers[3].get_Output()[i*1000+idx,:].reshape(5,12,12)[0,...])
+                        logs.image('conv1_'+str(f)+' '+str(i),
+                            layers[3].get_Output()[i*1000+idx,:].reshape(5,12,12)[f,...])
 
         for f in range(5):
-                logs.image('conv1_'+str(f)+' f', layers[1].W[1])
+                logs.image('conv1_'+str(f)+' f', layers[1].W[f])
 
         for f in ragne(10):
-                logs.image('conv2_'+str(f)+' f', layers[5].W[0])
+                logs.image('conv2_'+str(f)+' f', layers[5].W[f])
 ```
