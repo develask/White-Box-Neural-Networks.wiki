@@ -41,3 +41,47 @@ nn = wbnn.NN("MNIST_convol_maxpool")
 nn.add_inputs(layers[0])
 nn.initialize()
 ```
+
+Load the training/test examples. This needs prepare_MNIST.py to be run. We sort the test images because then we will see some amazing plots.
+
+```python
+train_inputs = [[np.load("./data/train_images.npy")]]
+train_outputs = [[np.load("./data/train_labels.npy")]]
+
+test_inputs = np.load("./data/t10k_images.npy")
+test_outputs = np.load("./data/t10k_labels.npy")
+
+indexes = np.concatenate([np.where(test_outputs[:,i] == 1)[0] for i in range(10)],axis=0)
+test_inputs = [[test_inputs[indexes,:]]]
+test_outputs = [[test_outputs[indexes,:]]]
+```
+
+Initialize the SGD and define its hyperparameters.
+
+```python
+sgd = wbnn.optimizers.SGD(nn, batch_size=128, nb_epochs=50, lr_start=1, lr_end=0.5)
+```
+
+Before training the NN, we define an (optional) function that will be called every epoch. This one will display the training and test loss in each epoch. Note that this function needs the epoch, the optimizer, and the training loss arguments. The reason of the latter is to have access to the training loss without computing it explicitely, since we have already computed and kept it at the end of each epoch. It is not exactly as computing it at the end but is orientative enough.
+
+```python
+def function_for_each_epoch(epoch, optimizer, loss_train):
+        loss_dev = optimizer.net.get_loss_of_data((test_inputs, test_outputs))
+        print("Epoch: "+str(epoch))
+        print("\tTrain loss: "+str(loss_train))
+        print("\tTest loss:  "+str(loss_dev))
+        # In this case we will make partial saves each 10 epochs
+        logs.scalar('dev_loss', loss_dev)
+        idx = int(np.random.rand() * 1000)
+
+        for i in range(10):
+                logs.image('image '+str(i), layers[0].get_Output()[i*1000+idx,:].reshape(28,28))
+                for f in range(5):
+                        logs.image('conv1_'+str(f)+' '+str(i), layers[3].get_Output()[i*1000+idx,:].reshape(5,12,12)[0,...])
+
+        for f in range(5):
+                logs.image('conv1_'+str(f)+' f', layers[1].W[1])
+
+        for f in ragne(10):
+                logs.image('conv2_'+str(f)+' f', layers[5].W[0])
+```
